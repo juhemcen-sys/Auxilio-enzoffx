@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#050000">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENZOFFX - Injection Hack 4K</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; user-select:none; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; -webkit-font-smoothing:antialiased; }
+    body { background:#050000; color:#ff3b3b; overflow:hidden; height:100vh; width:100vw; display:flex; justify-content:center; align-items:center; position:relative; }
+
+    #particles { position:absolute; top:0; left:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+
+    /* ==========================================
+       TELA DE BLOQUEIO 4K VERMELHA (ENZOFFX)
+    ========================================== */
+    .login-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at 50% 42%, rgba(80, 0, 0, 0.85) 0%, rgba(25, 0, 0, 0.96) 55%, #000000 100%);
+        transition: opacity .45s ease, visibility .45s ease;
+        backdrop-filter: blur(4px);
+    }
+    .login-screen.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+    .login-card {
+        width: 90%;
+        max-width: 390px;
+        min-height: 560px;
+        background: linear-gradient(180deg, rgba(45, 4, 4, 0.88) 0%, rgba(22, 2, 2, 0.94) 55%, rgba(8, 0, 0, 0.98) 100%);
+        border: 2px solid #ff1e1e;
+        border-radius: 30px;
+        box-shadow:
+            0 0 20px #ff0000,
+            0 0 45px rgba(255, 0, 0, 0.65),
+            0 0 90px rgba(255, 0, 0, 0.35),
+            inset 0 0 25px rgba(255, 30, 30, 0.35);
+        padding: 42px 26px 22px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+    .login-logo-box {
+        width: 82px;
+        height: 82px;
+        border-radius: 22px;
+        background: radial-gradient(circle at 50% 45%, #ff2a2a 0%, #b00000 65%, #5a0000 100%);
+        border: 2px solid #ff6666;
+        box-shadow:
+            0 0 20px #ff0000,
+            0 0 45px rgba(255, 0, 0, 0.8),
+            inset 0 0 14px rgba(255, 150, 150, 0.55);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    .login-logo-box svg {
+        width: 44px;
+        height: 44px;
+        filter: drop-shadow(0 0 8px #ffaaaa);
+    }
+    .login-title {
+        font-size: 28px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        color: #ffffff;
+        text-shadow:
+            0 0 10px #ff2a2a,
+            0 0 22px #ff0000,
+            0 0 40px rgba(255, 0, 0, 0.8);
+        margin-bottom: 8px;
+    }
+    .login-subtitle {
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        color: #ff9b9b;
+        text-align: center;
+        text-transform: uppercase;
+        margin-bottom: 36px;
+        text-shadow: 0 0 10px rgba(255, 50, 50, 0.8);
+    }
+    .login-input-wrap {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        background: rgba(45, 4, 4, 0.75);
+        border: 1.5px solid #ff2a2a;
+        border-radius: 15px;
+        padding: 0 14px;
+        height: 54px;
+        margin-bottom: 18px;
+        box-shadow:
+            inset 0 0 14px rgba(255, 0, 0, 0.35),
+            0 0 12px rgba(255, 0, 0, 0.25);
+        transition: .2s;
+    }
+    .login-input-wrap:focus-within {
+        border-color: #ff6666;
+        box-shadow:
+            inset 0 0 16px rgba(255, 20, 20, 0.5),
+            0 0 20px rgba(255, 0, 0, 0.7);
+    }
+    .login-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: .6px;
+    }
+    .login-input::placeholder {
+        color: #d47a7a;
+        font-weight: 600;
+    }
+    .eye-btn {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px;
+        color: #ff4d4d;
+        transition: .2s;
+    }
+    .eye-btn:hover { color: #ff9999; filter: drop-shadow(0 0 8px #ff2a2a); }
+
+    .login-btn {
+        width: 100%;
+        height: 54px;
+        border-radius: 15px;
+        border: 1.5px solid #ff5555;
+        background: linear-gradient(90deg, #a80000 0%, #ff2a2a 50%, #a80000 100%);
+        color: #ffffff;
+        font-size: 15.5px;
+        font-weight: 900;
+        letter-spacing: 1.6px;
+        cursor: pointer;
+        box-shadow:
+            0 0 20px rgba(255, 0, 0, 0.85),
+            inset 0 0 14px rgba(255, 160, 160, 0.4);
+        transition: .2s;
+    }
+    .login-btn:hover {
+        box-shadow: 0 0 32px #ff0000, 0 0 60px rgba(255, 0, 0, 0.7);
+        transform: scale(1.02);
+    }
+    .login-btn:active { transform: scale(.98); }
+
+    .login-error {
+        color: #ff5c5c;
+        font-size: 12.5px;
+        font-weight: 800;
+        margin-top: 14px;
+        min-height: 18px;
+        text-shadow: 0 0 10px rgba(255, 40, 40, 0.9);
+        opacity: 0;
+        transition: .2s;
+    }
+    .login-error.show { opacity: 1; }
+
+    .login-footer {
+        margin-top: auto;
+        font-size: 11.5px;
+        font-weight: 800;
+        color: #ff8a8a;
+        letter-spacing: .6px;
+        text-shadow: 0 0 10px rgba(255, 40, 40, 0.7);
+    }
+
+    /* ==========================================
+       PAINEL PRINCIPAL (VERMELHO 4K)
+    ========================================== */
+    .hack-container {
+        position: relative;
+        z-index: 10;
+        width: 92%;
+        max-width: 430px;
+        background: rgba(15, 2, 2, 0.94);
+        border: 2px solid #ff1e1e;
+        border-radius: 28px;
+        box-shadow:
+            0 0 18px #ff0000,
+            0 0 40px rgba(255, 0, 0, 0.65),
+            inset 0 0 18px rgba(255, 0, 0, 0.35);
+        overflow: visible;
+        padding: 14px;
+        backdrop-filter: blur(8px);
+        transition: opacity .4s ease, transform .4s ease;
+    }
+    .hack-container.locked {
+        opacity: 0;
+        transform: scale(.95);
+        pointer-events: none;
+    }
+    .header { text-align:center; padding-bottom:12px; border-bottom:1px solid rgba(255,30,30,0.5); margin-bottom:12px; }
+    .header h1 { font-size:22px; font-weight:800; letter-spacing:.6px; color:#ff2a2a; text-shadow:0 0 10px #ff0000,0 0 22px #ff0000; }
+    .panel-body { display:flex; gap:12px; min-height:260px; }
+    .sidebar { width:95px; display:flex; flex-direction:column; gap:12px; border-right:1px solid rgba(255,30,30,0.4); padding-right:10px; }
+    .nav-btn { background:rgba(30,5,5,0.6); border:1.5px solid transparent; border-radius:12px; padding:12px 5px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:#b35c5c; cursor:pointer; transition:.25s; }
+    .nav-btn span.icon { font-size:20px; filter:drop-shadow(0 0 5px #ff0000); }
+    .nav-btn span.label { font-size:12px; font-weight:700; }
+    .nav-btn.active { background:rgba(255,20,20,0.15); border-color:#ff2a2a; color:#fff; box-shadow:0 0 12px rgba(255,0,0,0.6),inset 0 0 8px rgba(255,0,0,0.4); }
+    .content { flex:1; display:flex; flex-direction:column; justify-content:flex-start; gap:10px; position:relative; }
+    .tab-content { display:none; flex-direction:column; gap:10px; animation:fadeIn .3s ease; }
+    .tab-content.active { display:flex; }
+    @keyframes fadeIn { from{opacity:0;transform:translateX(5px)} to{opacity:1;transform:translateX(0)} }
+    .checkbox-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .check-item { display:flex; align-items:center; gap:6px; background:rgba(35,5,5,0.55); border:1px solid rgba(255,40,40,0.35); padding:8px 6px; border-radius:8px; cursor:pointer; font-size:11.5px; font-weight:600; color:#d17a7a; transition:.2s; }
+    .check-item:hover { border-color:#ff2a2a; box-shadow:0 0 8px rgba(255,0,0,0.4); }
+    .check-item input { appearance:none; width:15px; height:15px; border:1.5px solid #ff2a2a; border-radius:3px; background:transparent; cursor:pointer; position:relative; flex-shrink:0; }
+    .check-item input:checked { background:#ff1a1a; box-shadow:0 0 8px #ff0000; }
+    .check-item input:checked::after { content:"✓"; position:absolute; color:#fff; font-size:11px; font-weight:bold; top:-2px; left:1px; }
+    .fov-label { text-align:center; font-size:13px; font-weight:800; color:#ff3b3b; letter-spacing:1px; margin-top:4px; text-shadow:0 0 8px #ff0000; }
+    .slider-container { display:flex; align-items:center; gap:8px; padding:0 4px; }
+    input[type="range"] { -webkit-appearance:none; width:100%; height:5px; background:#3a0808; border-radius:5px; outline:none; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:#ff2a2a; border:2px solid #fff; box-shadow:0 0 10px #ff0000; cursor:pointer; }
+    .target-wrapper { position:relative; width:100%; }
+    .target-input { width:100%; background:rgba(30,3,3,0.7); border:1.5px solid #ff2a2a; border-radius:8px; padding:10px 12px; color:#ddd; font-weight:600; font-size:13px; outline:none; box-shadow:inset 0 0 8px rgba(255,0,0,0.3); cursor:pointer; display:flex; justify-content:space-between; align-items:center; transition:.2s; }
+    .target-input:hover { border-color:#ff5555; box-shadow:0 0 10px rgba(255,0,0,0.5),inset 0 0 8px rgba(255,0,0,0.3); }
+    .target-input .arrow { font-size:10px; color:#ff3b3b; transition:transform .2s; }
+    .target-input.open .arrow { transform:rotate(180deg); }
+    .target-dropdown { position:absolute; bottom:calc(100% + 8px); left:0; width:145px; height:145px; background:rgba(35,5,5,0.65); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1.5px solid #ff2a2a; border-radius:16px; box-shadow:0 0 18px rgba(255,0,0,0.65),inset 0 0 12px rgba(255,0,0,0.25); display:flex; flex-direction:column; justify-content:space-between; padding:8px; z-index:50; opacity:0; transform:scale(.85) translateY(8px); pointer-events:none; transition:.2s ease; }
+    .target-dropdown.show { opacity:1; transform:scale(1) translateY(0); pointer-events:auto; }
+    .target-option { background:rgba(60,8,8,0.55); border:1px solid rgba(255,50,50,0.35); border-radius:10px; padding:8px 10px; font-size:12.5px; font-weight:700; color:#e08a8a; cursor:pointer; text-align:center; transition:.18s; display:flex; align-items:center; justify-content:center; flex:1; margin:2px 0; }
+    .target-option:hover { background:rgba(255,30,30,0.35); border-color:#ff2a2a; color:#fff; box-shadow:0 0 10px rgba(255,0,0,0.7); }
+    .target-option.selected { background:rgba(255,20,20,0.35); border-color:#ff2a2a; color:#fff; box-shadow:0 0 12px rgba(255,0,0,0.8); }
+    .warning-box { background:rgba(80,5,5,0.6); border-left:4px solid #ff1a1a; border-radius:6px; padding:10px; font-size:11.5px; font-weight:700; color:#ffdede; line-height:1.4; box-shadow:0 0 10px rgba(255,0,0,0.2); }
+    .inject-btn { margin-top:auto; background:linear-gradient(90deg,#d60000,#ff2a2a,#d60000); border:1px solid #ff5555; border-radius:8px; padding:11px; color:#fff; font-weight:800; font-size:13px; letter-spacing:1px; cursor:pointer; text-transform:uppercase; box-shadow:0 0 15px rgba(255,0,0,0.8); transition:.2s; }
+    .inject-btn:hover { box-shadow:0 0 25px #ff0000,0 0 40px #ff0000; transform:scale(1.02); }
+    .inject-btn:active { transform:scale(.98); }
+    .modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.75); display:none; justify-content:center; align-items:center; z-index:100; backdrop-filter:blur(4px); }
+    .modal-overlay.show { display:flex; animation:fadeIn .2s ease; }
+    .modal-box { width:85%; max-width:340px; background:rgba(18,2,2,0.96); border:2px solid #ff1e1e; border-radius:22px; padding:20px; box-shadow:0 0 25px #ff0000,0 0 50px rgba(255,0,0,0.5),inset 0 0 12px rgba(255,0,0,0.3); text-align:center; display:flex; flex-direction:column; gap:14px; }
+    .modal-title { font-size:17px; font-weight:800; color:#ff3333; text-shadow:0 0 8px #ff0000; display:flex; align-items:center; justify-content:center; gap:8px; }
+    .version-btn { background:linear-gradient(90deg,#ff1a1a,#ff3b3b); border:none; border-radius:12px; padding:14px; color:#fff; font-weight:800; font-size:14px; cursor:pointer; box-shadow:0 0 15px rgba(255,0,0,0.7); transition:.2s; display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; }
+    .version-btn:hover { transform:scale(1.03); box-shadow:0 0 25px #ff0000; }
+    .close-btn { background:rgba(40,10,10,0.7); border:1px solid rgba(255,50,50,0.5); border-radius:10px; padding:8px 20px; color:#ddd; font-weight:600; font-size:13px; cursor:pointer; align-self:center; transition:.2s; }
+    .close-btn:hover { background:rgba(255,20,20,0.2); border-color:#ff2a2a; }
+    .status-line { display:flex; align-items:center; justify-content:center; gap:10px; font-size:14px; font-weight:700; color:#fff; }
+    .complete-text { color:#ff2a2a; font-size:18px; font-weight:900; text-shadow:0 0 10px #ff0000; }
+</style>
+</head>
+<body>
+
+<!-- ==========================================
+     TELA DE LOGIN 4K VERMELHA (ENZOFFX)
+========================================== -->
+<div class="login-screen" id="loginScreen">
+    <div class="login-card">
+        <div class="login-logo-box">
+            <svg viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="18" stroke="#ffb3b3" stroke-width="3"/>
+                <circle cx="32" cy="32" r="8" stroke="#ffffff" stroke-width="2.5"/>
+                <circle cx="32" cy="32" r="2.5" fill="#ffffff"/>
+                <line x1="32" y1="4" x2="32" y2="18" stroke="#ffb3b3" stroke-width="3" stroke-linecap="round"/>
+                <line x1="32" y1="46" x2="32" y2="60" stroke="#ffb3b3" stroke-width="3" stroke-linecap="round"/>
+                <line x1="4" y1="32" x2="18" y2="32" stroke="#ffb3b3" stroke-width="3" stroke-linecap="round"/>
+                <line x1="46" y1="32" x2="60" y2="32" stroke="#ffb3b3" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="login-title">ENZOFFX</div>
+        <div class="login-subtitle">Insira sua key para continuar</div>
+
+        <div class="login-input-wrap">
+            <input type="password" id="keyInput" class="login-input" placeholder="Digite sua key..." autocomplete="off">
+            <button class="eye-btn" onclick="toggleKeyVisibility()" type="button" aria-label="Mostrar senha">
+                <svg id="eyeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    <line id="eyeSlash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <button class="login-btn" onclick="tryLogin()">ENTRAR</button>
+        <div class="login-error" id="loginError">Key incorreta! Tente novamente.</div>
+
+        <div class="login-footer">Desenvolvido pro enzoffx</div>
+    </div>
+</div>
+
+<!-- FUNDO ANIMADO -->
+<canvas id="particles"></canvas>
+
+<!-- PAINEL PRINCIPAL -->
+<div class="hack-container locked" id="hackPanel">
+    <div class="header"><h1>injection hack</h1></div>
+    <div class="panel-body">
+        <div class="sidebar">
+            <div class="nav-btn active" onclick="switchTab('aimbot', this)"><span class="icon">🎯</span><span class="label">Aimbot</span></div>
+            <div class="nav-btn" onclick="switchTab('funcoes', this)"><span class="icon">⚡</span><span class="label">Funções</span></div>
+            <div class="nav-btn" onclick="switchTab('info', this)"><span class="icon">ℹ️</span><span class="label">Info</span></div>
+        </div>
+        <div class="content">
+            <div id="aimbot" class="tab-content active">
+                <div class="checkbox-grid">
+                    <label class="check-item"><input type="checkbox" id="noShakeCheck" onchange="toggleNoShake(this.checked)"> não tremer</label>
+                    <label class="check-item"><input type="checkbox"> aim lock</label>
+                    <label class="check-item"><input type="checkbox" id="precisaoCheck" onchange="togglePrecisao(this.checked)"> Precisão</label>
+                    <label class="check-item"><input type="checkbox" id="aimbotCheck" onchange="toggleAimbot(this.checked)"> Aimbot 99%</label>
+                </div>
+                <div class="fov-label" id="fovDisplay">FOV: | 0° |</div>
+                <div class="slider-container"><input type="range" id="fovSlider" min="0" max="360" value="0"></div>
+                <div class="target-wrapper">
+                    <div class="target-dropdown" id="targetDropdown">
+                        <div class="target-option selected" onclick="selectTarget('Corpo', this)">Corpo</div>
+                        <div class="target-option" onclick="selectTarget('Pescoço', this)">Pescoço</div>
+                        <div class="target-option" onclick="selectTarget('Cabeça', this)">Cabeça</div>
+                    </div>
+                    <div class="target-input" id="targetInput" onclick="toggleTargetDropdown(event)">
+                        <span id="targetText">Corpo</span><span class="arrow">▼</span>
+                    </div>
+                </div>
+                <button class="inject-btn" onclick="openVersionModal()">INJETAR</button>
+            </div>
+            <div id="funcoes" class="tab-content">
+                <div class="checkbox-grid">
+                    <label class="check-item"><input type="checkbox" id="headshotCheck" onchange="toggleHeadshot(this.checked)"> Headshot</label>
+                    <label class="check-item"><input type="checkbox" id="fps120Check" onchange="toggleFps120(this.checked)"> 120 FPS</label>
+                    <label class="check-item"><input type="checkbox" id="otimizacaoCheck" onchange="toggleOtimizacao(this.checked)"> Otimização</label>
+                    <label class="check-item"><input type="checkbox" id="hz120Check" onchange="toggleHz120(this.checked)"> 120hz</label>
+                </div>
+                <div class="warning-box">⚠️ Use com moderação! Funções fortes podem chamar atenção.</div>
+            </div>
+            <div id="info" class="tab-content">
+                <div class="warning-box" style="border-left-color:#ff2a2a;text-align:center;">
+                    🔥 <b>INJECTION HACK</b><br><br>
+                    Versão: 4K Ultra<br>
+                    Compatível: Free Fire & Free Fire MAX<br>
+                    Status: Online
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Escolha de Versão -->
+<div class="modal-overlay" id="versionModal">
+    <div class="modal-box">
+        <div class="modal-title">🎮 ESCOLHA A VERSÃO</div>
+        <a id="btnMax" class="version-btn" href="intent://#Intent;package=com.dts.freefiremax;scheme=freefire;end" onclick="openApp(event, 'MAX')">
+            📱 FREE FIRE MAX
+        </a>
+        <a id="btnNormal" class="version-btn" href="intent://#Intent;package=com.dts.freefireth;scheme=freefire;end" onclick="openApp(event, 'NORMAL')">
+            🔥 FREE FIRE NORMAL
+        </a>
+        <button class="close-btn" onclick="closeModals()">✕ Fechar</button>
+    </div>
+</div>
+
+<!-- Modal Injeção -->
+<div class="modal-overlay" id="injectModal">
+    <div class="modal-box">
+        <div class="modal-title">⚙️ INJETANDO...</div>
+        <div class="status-line"><span>📦</span><span>Config OK</span></div>
+        <div class="status-line"><span>🎯</span><span>AimBot ATIVADO</span></div>
+        <div class="status-line"><span>💀</span><span>HeadShot ATIVADO</span></div>
+        <div class="status-line complete-text"><span>✅</span><span>COMPLETO!</span></div>
+    </div>
+</div>
+
+<script>
+/* ==========================================
+   LOGIN / BLOQUEIO
+========================================== */
+const CORRECT_KEY = "enzoffx##";
+
+function toggleKeyVisibility() {
+    const input = document.getElementById('keyInput');
+    const slash = document.getElementById('eyeSlash');
+    if (input.type === 'password') {
+        input.type = 'text';
+        slash.style.display = 'none';
+    } else {
+        input.type = 'password';
+        slash.style.display = 'block';
+    }
+}
+
+function tryLogin() {
+    const input = document.getElementById('keyInput');
+    const error = document.getElementById('loginError');
+    const screen = document.getElementById('loginScreen');
+    const panel = document.getElementById('hackPanel');
+
+    if (input.value === CORRECT_KEY) {
+        error.classList.remove('show');
+        screen.classList.add('hidden');
+        panel.classList.remove('locked');
+    } else {
+        error.classList.add('show');
+        input.value = '';
+        input.focus();
+        const card = document.querySelector('.login-card');
+        card.animate([
+            { transform: 'translateX(0)' },
+            { transform: 'translateX(-6px)' },
+            { transform: 'translateX(6px)' },
+            { transform: 'translateX(-4px)' },
+            { transform: 'translateX(4px)' },
+            { transform: 'translateX(0)' }
+        ], { duration: 260 });
+    }
+}
+
+document.getElementById('keyInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') tryLogin();
+});
+
+/* ==========================================
+   APIs (mantidas)
+========================================== */
+window.Fps120API = {
+    config: { targetFPS: 120, frameTimeMs: 1000.0 / 120, running: false, frameCount: 0, actualFPS: 0, lastFpsUpdate: 0, startTime: 0 },
+    _rafId: null,
+    init() { this.config.startTime = performance.now(); this.config.lastFpsUpdate = performance.now(); this.config.frameCount = 0; },
+    updateLogic() {},
+    renderFrame() { window.__fps120Frame = { frame: this.config.frameCount, targetFPS: this.config.targetFPS, timestamp: performance.now() }; },
+    checkFPS(now) {
+        const elapsed = (now - this.config.lastFpsUpdate) / 1000;
+        if (elapsed >= 1.0) {
+            this.config.actualFPS = this.config.frameCount / elapsed;
+            this.config.frameCount = 0; this.config.lastFpsUpdate = now;
+        }
+    },
+    start() {
+        if (this.config.running) return this.config;
+        this.init(); this.config.running = true;
+        const loop = (now) => {
+            if (!this.config.running) return;
+            const frameStart = now;
+            this.updateLogic(); this.renderFrame();
+            const frameDuration = performance.now() - frameStart;
+            const wait = this.config.frameTimeMs - frameDuration;
+            this.config.frameCount++; this.checkFPS(now);
+            setTimeout(() => { this._rafId = requestAnimationFrame(loop); }, wait > 0 ? wait : 0);
+        };
+        this._rafId = requestAnimationFrame(loop);
+        return this.config;
+    },
+    stop() { if (!this.config.running) return; this.config.running = false; if (this._rafId) cancelAnimationFrame(this._rafId); },
+    isRunning() { return this.config.running; },
+    getConfig() { return this.config; }
+};
+
+window.Hz120API = {
+    config: { targetHz: 120, frameDurationMs: 1000.0 / 120, running: false, initialized: false, frameCount: 0, lastPresent: 0 },
+    _rafId: null,
+    init() { if (this.config.initialized) return true; this.config.initialized = true; return true; },
+    update() { this.config.frameCount++; },
+    draw() { window.__hz120Frame = { frame: this.config.frameCount, rect: { x: 100, y: 100, w: 50, h: 50 }, color: "rgb(255,0,0)", timestamp: performance.now() }; },
+    start() {
+        if (this.config.running) return this.config;
+        if (!this.init()) return this.config;
+        this.config.running = true; this.config.frameCount = 0; this.config.lastPresent = performance.now();
+        const loop = (now) => {
+            if (!this.config.running) return;
+            if (now - this.config.lastPresent >= this.config.frameDurationMs) {
+                this.update(); this.draw();
+                this.config.lastPresent = now;
+            }
+            this._rafId = requestAnimationFrame(loop);
+        };
+        this._rafId = requestAnimationFrame(loop);
+        return this.config;
+    },
+    stop() { if (!this.config.running) return; this.config.running = false; if (this._rafId) cancelAnimationFrame(this._rafId); },
+    isRunning() { return this.config.running; },
+    getConfig() { return this.config; }
+};
+
+window.OtimizacaoAPI = {
+    config: { maxEntities: 1000, range: 200.0, rangeSq: 40000.0, playerX: 500.0, playerY: 500.0, running: false, lastActiveCount: 0, lastElapsed: 0 },
+    entityPool: [], _timer: null,
+    init() { if (this.entityPool.length > 0) return; for (let i = 0; i < this.config.maxEntities; i++) this.entityPool.push({ x: Math.floor(Math.random() * 1000), y: Math.floor(Math.random() * 1000), isActive: true }); },
+    isCloseToPlayer(ex, ey, px, py, rangeSq) { const dx = ex - px, dy = ey - py; return (dx * dx + dy * dy) < rangeSq; },
+    updateGameLogic(playerX, playerY, viewRangeSq) {
+        let activeCount = 0;
+        for (const entity of this.entityPool) {
+            if (!entity.isActive) continue;
+            if (this.isCloseToPlayer(entity.x, entity.y, playerX, playerY, viewRangeSq)) { activeCount++; entity.x += 0.1; }
+            else entity.x = 0;
+        }
+        this.config.lastActiveCount = activeCount;
+        return activeCount;
+    },
+    start() {
+        if (this.config.running) return this.config;
+        this.config.running = true; this.init();
+        const start = performance.now();
+        this.updateGameLogic(this.config.playerX, this.config.playerY, this.config.rangeSq);
+        this.config.lastElapsed = (performance.now() - start) / 1000;
+        const loop = () => { if (!this.config.running) return; this.updateGameLogic(this.config.playerX, this.config.playerY, this.config.rangeSq); this._timer = setTimeout(loop, 500); };
+        loop();
+        return this.config;
+    },
+    stop() { if (!this.config.running) return; this.config.running = false; if (this._timer) clearTimeout(this._timer); },
+    getConfig() { return this.config; }
+};
+
+window.HeadshotAPI = {
+    config: { damage: 50, critMultiplier: 1.5, active: false },
+    players: [],
+    _makePlayer(name, health) {
+        return {
+            name, health, isAlive: true,
+            takeDamage(damage) {
+                if (!this.isAlive) return;
+                this.health -= damage;
+                if (this.health <= 0) { this.health = 0; this.isAlive = false; }
+            },
+            checkIsAlive() { return this.isAlive; }
+        };
+    },
+    processHeadshot(targetPlayer, headshotDamage) {
+        if (targetPlayer.checkIsAlive()) targetPlayer.takeDamage(headshotDamage);
+    },
+    runDemo() {
+        const p1 = this._makePlayer("João", 100);
+        const p2 = this._makePlayer("Maria", 80);
+        this.processHeadshot(p1, 50); this.processHeadshot(p2, 40);
+        this.players = [p1, p2];
+        return this.players;
+    },
+    start() { if (this.config.active) return this.config; this.config.active = true; this.runDemo(); return this.config; },
+    stop() { this.config.active = false; },
+    getConfig() { return this.config; }
+};
+
+window.NoShakeAPI = {
+    config: { width: 800, height: 600, rendererColor: { r: 0, g: 0, b: 0, a: 255 }, rectColor: { r: 255, g: 0, b: 0, a: 255 }, rect: { x: 100, y: 100, w: 200, h: 100 }, running: false, initialized: false },
+    _eventTimer: null,
+    init() { if (this.config.initialized) return true; this.config.initialized = true; return true; },
+    renderFrame() { window.__noShakeFrame = { rendererColor: this.config.rendererColor, rectColor: this.config.rectColor, rect: this.config.rect, timestamp: performance.now() }; },
+    start() {
+        if (this.config.running) return this.config;
+        if (!this.init()) return this.config;
+        this.config.running = true;
+        const loop = () => { if (!this.config.running) return; this.renderFrame(); this._eventTimer = setTimeout(loop, 16); };
+        loop();
+        return this.config;
+    },
+    stop() { if (!this.config.running) return; this.config.running = false; if (this._eventTimer) clearTimeout(this._eventTimer); },
+    isRunning() { return this.config.running; },
+    getConfig() { return this.config; }
+};
+
+window.AimbotAPI = {
+    config: { packageName: "com.dts.freefireth", aimbot: 78, miraGrudar: 78, miraPesar: 78, headshot: true, sensitivityOn: true, sensitivityTrue: true, active: false },
+    start() { this.config.active = true; return this.config; },
+    stop() { this.config.active = false; },
+    getConfig() { return this.config; }
+};
+
+window.AimLookAPI = {
+    config: { packageName: "com.dts.freefireth", aimLookForce: 60, miraGrudarForce: 60, sensitivityOn: true, targetHead: true, active: false },
+    start() { this.config.active = true; return this.config; },
+    stop() { this.config.active = false; },
+    getConfig() { return this.config; }
+};
+
+class SensitivityManager {
+    constructor(multiplier) { this.sensitivityMultiplier = multiplier; }
+    adjustMovement(inputDelta) { return inputDelta * this.sensitivityMultiplier; }
+    onTouchMove(deltaX, deltaY) { this.applyToCamera(this.adjustMovement(deltaX), this.adjustMovement(deltaY)); }
+    applyToCamera(x, y) { window.__cameraDelta = { x, y }; }
+}
+window.SensitivityAPI = new SensitivityManager(1.2);
+
+/* ==========================================
+   FOV E MENUS
+========================================== */
+const fovSlider = document.getElementById('fovSlider');
+const fovDisplay = document.getElementById('fovDisplay');
+fovSlider.addEventListener('input', e => { fovDisplay.textContent = `FOV: | ${e.target.value}° |`; });
+
+const targetInput = document.getElementById('targetInput');
+const targetDropdown = document.getElementById('targetDropdown');
+const targetText = document.getElementById('targetText');
+function toggleTargetDropdown(e){ e.stopPropagation(); const open = targetDropdown.classList.toggle('show'); targetInput.classList.toggle('open', open); }
+function selectTarget(nome, el){ targetText.textContent = nome; document.querySelectorAll('.target-option').forEach(o=>o.classList.remove('selected')); el.classList.add('selected'); targetDropdown.classList.remove('show'); targetInput.classList.remove('open'); }
+document.addEventListener('click', e => { if(!e.target.closest('.target-wrapper')){ targetDropdown.classList.remove('show'); targetInput.classList.remove('open'); } });
+
+function switchTab(id, el){ document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active')); document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active')); document.getElementById(id).classList.add('active'); el.classList.add('active'); }
+function openVersionModal(){ document.getElementById('versionModal').classList.add('show'); }
+function closeModals(){ document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.remove('show')); }
+
+const AimConfig = {
+    aimbotPercent: 78, headshot: true, sensitivityOn: true, aimLock: true, aimLookForce: 60,
+    resolution: "aimbot 78%", miraGrudar: 78, miraPesar: 78, target: 'Corpo',
+    precisaoAtiva: false, aimbotAtiva: false, noShakeAtiva: false,
+    headshotAtiva: false, otimizacaoAtiva: false, hz120Ativa: false, fps120Ativa: false
+};
+const sensitivity = new SensitivityManager(AimConfig.miraGrudar / 100);
+
+const PrecisionLight = (() => {
+    const SMOOTHING_FACTOR = 0.15;
+    const DYNAMIC_SENSITIVITY = 1.2;
+    const TICK_RATE_MS = 16;
+    const M_PI = Math.PI;
+    let currentSensitivity = DYNAMIC_SENSITIVITY;
+    let currentPlayer = { x: 100, y: 5, z: 100, yaw: 45, pitch: -10 };
+    let running = false, timer = null;
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function distance(x1, y1, z1, x2, y2, z2) { const dx = x2 - x1, dy = y2 - y1, dz = z2 - z1; return Math.sqrt(dx*dx + dy*dy + dz*dz); }
+    function readPlayer() { return { x: 100.0, y: 5.0, z: 100.0, yaw: 45.0, pitch: -10.0 }; }
+    function readEnemies(player) {
+        const enemies = [];
+        const count = Math.floor(Math.random() * 4) + 1;
+        for (let i = 0; i < count; i++) {
+            const distVal = 10 + Math.random() * 40;
+            const t = { id: i, is_alive: true, x: player.x + distVal, y: player.y, z: player.z + distVal, distance: 0 };
+            t.distance = distance(player.x, player.y, player.z, t.x, t.y, t.z);
+            if (t.distance < 100.0) enemies.push(t);
+        }
+        return enemies;
+    }
+    function update(player, enemies) {
+        currentPlayer = player;
+        if (enemies.length === 0) return;
+        let best = null, min_dist = Infinity;
+        for (const e of enemies) { if (e.is_alive && e.distance < min_dist) { min_dist = e.distance; best = e; } }
+        if (!best) return;
+        const distance_factor = Math.max(0.5, Math.min(2.0, 20.0 / best.distance));
+        currentSensitivity = DYNAMIC_SENSITIVITY * distance_factor;
+        const dx = best.x - player.x, dy = best.y - player.y, dz = best.z - player.z;
+        const desired_yaw = Math.atan2(dz, dx) * (180.0 / M_PI);
+        const desired_pitch = -Math.atan2(dy, Math.sqrt(dx*dx + dz*dz)) * (180.0 / M_PI);
+        const adjusted_smoothing = SMOOTHING_FACTOR * currentSensitivity;
+        currentPlayer.yaw = lerp(currentPlayer.yaw, desired_yaw, adjusted_smoothing);
+        currentPlayer.pitch = lerp(currentPlayer.pitch, desired_pitch, adjusted_smoothing);
+    }
+    function tick() { if (!running) return; const p = readPlayer(); update(p, readEnemies(p)); timer = setTimeout(tick, TICK_RATE_MS); }
+    return {
+        start() { if (running) return; running = true; tick(); },
+        stop() { running = false; if (timer) clearTimeout(timer); },
+        isRunning() { return running; }
+    };
+})();
+
+function togglePrecisao(a){ AimConfig.precisaoAtiva=a; if(a){PrecisionLight.start();window.AimLookAPI.start();}else{PrecisionLight.stop();window.AimLookAPI.stop();} }
+function toggleAimbot(a){ AimConfig.aimbotAtiva=a; if(a){window.AimbotAPI.start();window.AimLookAPI.start();}else{window.AimbotAPI.stop();window.AimLookAPI.stop();} }
+function toggleNoShake(a){ AimConfig.noShakeAtiva=a; if(a)window.NoShakeAPI.start();else window.NoShakeAPI.stop(); }
+function toggleHeadshot(a){ AimConfig.headshotAtiva=a; if(a)window.HeadshotAPI.start();else window.HeadshotAPI.stop(); }
+function toggleOtimizacao(a){ AimConfig.otimizacaoAtiva=a; if(a)window.OtimizacaoAPI.start();else window.OtimizacaoAPI.stop(); }
+function toggleHz120(a){ AimConfig.hz120Ativa=a; if(a)window.Hz120API.start();else window.Hz120API.stop(); }
+function toggleFps120(a){ AimConfig.fps120Ativa=a; if(a)window.Fps120API.start();else window.Fps120API.stop(); }
+
+/* ==========================================
+   ABERTURA DIRETA ANDROID / iOS
+========================================== */
+function openApp(event, version){
+    event.preventDefault();
+    const ua = navigator.userAgent || '';
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+    const intentNormal = "intent://#Intent;package=com.dts.freefireth;scheme=freefire;end";
+    const intentMax    = "intent://#Intent;package=com.dts.freefiremax;scheme=freefire;end";
+    const playNormal = "market://details?id=com.dts.freefireth";
+    const playMax    = "market://details?id=com.dts.freefiremax";
+    const iosNormal = "freefire://";
+    const iosMax    = "freefiremax://";
+    const appStoreNormal = "https://apps.apple.com/app/garena-free-fire/id1300146617";
+    const appStoreMax    = "https://apps.apple.com/app/free-fire-max/id1480516954";
+
+    AimConfig.target = document.getElementById('targetText').textContent;
+    AimConfig.fov = document.getElementById('fovSlider').value;
+
+    document.getElementById('versionModal').classList.remove('show');
+    document.getElementById('injectModal').classList.add('show');
+
+    runInjectionRoutine(version);
+
+    if(isAndroid){
+        window.location.href = version === 'MAX' ? intentMax : intentNormal;
+        setTimeout(()=>{ if(!document.hidden) window.location.href = version === 'MAX' ? "freefiremax://" : "freefire://"; }, 900);
+        setTimeout(()=>{ if(!document.hidden) window.location.href = version === 'MAX' ? playMax : playNormal; }, 2000);
+    } else if(isIOS){
+        window.location.href = version === 'MAX' ? iosMax : iosNormal;
+        setTimeout(()=>{ if(!document.hidden) window.location.href = version === 'MAX' ? appStoreMax : appStoreNormal; }, 1500);
+    }
+
+    setTimeout(()=>document.getElementById('injectModal').classList.remove('show'), 3500);
+}
+
+function runInjectionRoutine(version){
+    const pkg = version === 'MAX' ? 'com.dts.freefiremax' : 'com.dts.freefireth';
+    window.AimbotAPI.config.packageName = pkg;
+    const aimbot = window.AimbotAPI.start();
+    window.AimLookAPI.config.packageName = pkg;
+    const aimLook = window.AimLookAPI.start();
+    const noShake = window.NoShakeAPI.start();
+    const headshot = window.HeadshotAPI.start();
+    const otimizacao = window.OtimizacaoAPI.start();
+    const hz120 = window.Hz120API.start();
+    const fps120 = window.Fps120API.start();
+
+    window.__INJECT_PAYLOAD__ = {
+        package: pkg, aimbot: aimbot.aimbot + '%', headshot: aimbot.headshot,
+        headshot_system: headshot.active, headshot_damage: headshot.damage, headshot_crit: headshot.critMultiplier,
+        sensitivity_on: aimbot.sensitivityOn, sensitivity_true: aimbot.sensitivityTrue,
+        aim_lock: AimConfig.aimLock, aimlook_force: aimLook.aimLookForce + '%',
+        mira_grudar_force: aimLook.miraGrudarForce + '%', mira_grudar: aimbot.miraGrudar + '%', mira_pesar: aimbot.miraPesar + '%',
+        no_shake: noShake.running,
+        otimizacao: { ativa: otimizacao.running, entidades: otimizacao.maxEntities, ativas_proximas: otimizacao.lastActiveCount, tempo_exec: otimizacao.lastElapsed },
+        hz120: { ativa: hz120.running, targetHz: hz120.targetHz, frameDurationMs: hz120.frameDurationMs, vsync: hz120.vsync, frames: hz120.frameCount },
+        fps120: { ativa: fps120.running, targetFPS: fps120.targetFPS, frameTimeMs: fps120.frameTimeMs, actualFPS: fps120.actualFPS },
+        target: AimConfig.target, fov: AimConfig.fov || 0, resolution: AimConfig.resolution,
+        api: { aimbot, aimLook, noShake, headshot, otimizacao, hz120, fps120 }
+    };
+    sensitivity.onTouchMove(0.78, 0.78);
+    window.SensitivityAPI.onTouchMove(0.60, 0.60);
+}
+
+/* ==========================================
+   FUNDO ANIMADO — PARTÍCULAS VERMELHAS 4K
+========================================== */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+let width, height;
+
+function resizeCanvas() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * DPR;
+    canvas.height = height * DPR;
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン";
+const particles = [];
+
+// Caracteres Matrix vermelhos
+for (let i = 0; i < 70; i++) {
+    particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        char: chars[Math.floor(Math.random() * chars.length)],
+        size: Math.random() * 13 + 8,
+        speedY: Math.random() * 1.6 + 0.5,
+        speedX: (Math.random() - 0.5) * 0.45,
+        opacity: Math.random() * 0.65 + 0.2,
+        isDot: false
+    });
+}
+
+// Partículas redondas brilhantes vermelhas
+for (let i = 0; i < 45; i++) {
+    particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 2.6 + 0.8,
+        speedY: Math.random() * 1.2 + 0.3,
+        speedX: (Math.random() - 0.5) * 0.8,
+        opacity: Math.random() * 0.8 + 0.25,
+        pulse: Math.random() * Math.PI * 2,
+        isDot: true
+    });
+}
+
+function animate() {
+    const grad = ctx.createRadialGradient(
+        width / 2, height / 2, 60,
+        width / 2, height / 2, Math.max(width, height)
+    );
+    grad.addColorStop(0, "rgba(45, 0, 0, 0.55)");
+    grad.addColorStop(0.55, "rgba(15, 0, 0, 0.9)");
+    grad.addColorStop(1, "rgba(2, 0, 0, 1)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    particles.forEach(p => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+
+        if (p.y > height + 25) {
+            p.y = -25;
+            p.x = Math.random() * width;
+            if (!p.isDot) p.char = chars[Math.floor(Math.random() * chars.length)];
+        }
+        if (p.x > width + 25) p.x = -25;
+        if (p.x < -25) p.x = width + 25;
+
+        if (p.isDot) {
+            p.pulse += 0.04;
+            const pulseAlpha = p.opacity * (0.65 + 0.35 * Math.sin(p.pulse));
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 30, 30, ${pulseAlpha})`;
+            ctx.shadowColor = '#ff0000';
+            ctx.shadowBlur = 14;
+            ctx.fill();
+        } else {
+            ctx.font = `700 ${p.size}px monospace`;
+            ctx.fillStyle = `rgba(255, 30, 30, ${p.opacity})`;
+            ctx.shadowColor = '#ff0000';
+            ctx.shadowBlur = 10;
+            ctx.fillText(p.char, p.x, p.y);
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("Service Worker registrado com sucesso!"))
+        .catch((error) => console.error("Erro ao registrar Service Worker:", error));
+    }
+  </script>
+</body>
+</html>
